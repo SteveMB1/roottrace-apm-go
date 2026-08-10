@@ -1,3 +1,3 @@
-module github.com/SteveMB1/roottrace-apm-go
+module github.com/byteaffinity/roottrace-apm-go
 
 go 1.21

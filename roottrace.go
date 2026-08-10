@@ -80,7 +80,7 @@ const (
 
 // pkgPrefix identifies this wrapper's own stack frames so they can be
 // stripped from captured stacks.
-const pkgPrefix = "github.com/SteveMB1/roottrace-apm-go."
+const pkgPrefix = "github.com/byteaffinity/roottrace-apm-go."
 
 var logger = log.New(os.Stderr, "roottrace-apm: ", log.LstdFlags)
 

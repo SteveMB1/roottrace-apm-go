@@ -5,6 +5,17 @@ All notable changes to the RootTrace APM wrapper for Go.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The module path is now `github.com/byteaffinity/roottrace-apm-go`. The
+  repository moved to the `byteaffinity` organization, and for Go the path in
+  `go.mod` *is* the fetch URL, so the old path stops resolving. Update the
+  import in your code and run `go mod tidy`; there are no API changes.
+- `pkgPrefix`, which strips this wrapper's own frames out of captured stacks,
+  follows the module path and changed with it.
+
 ## [0.3.0] - 2026-08-02
 
 ### Added
@@ -61,8 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     the rate while a profile is running. A rate configured in the UI is logged
     as inapplicable rather than silently ignored.
   - **Fails closed**, and clamps every bound independently of the server.
-  - If another part of the process already holds the CPU profiler —
-    `net/http/pprof`, a test harness, a competing agent — the SDK says so and
+  - If another part of the process already holds the CPU profiler
+    (`net/http/pprof`, a test harness, a competing agent), the SDK says so and
     carries on without profiling. There is one per process and it is not ours
     to take.
 - `Apm.Profiling()`, `Apm.ProfilesURL()`, and `Apm.ConfigURL()`.
@@ -85,8 +96,8 @@ Java wrappers.
   `(name, type)` groups with success/failed counts, a histogram, and a
   span-type breakdown. The two slowest per flush ship as trace samples with
   their span trees and W3C trace ids.
-- Error capture — `CaptureError`, and automatically from a non-nil error
-  passed to `Transaction.End` — grouped by a fingerprint over the error type,
+- Error capture (`CaptureError`, and automatically from a non-nil error
+  passed to `Transaction.End`), grouped by a fingerprint over the error type,
   culprit, and top stack frames, with stacks from `runtime.Callers`.
 - `NewRoundTripper` for outbound calls: `traceparent` propagation,
   `http.client.duration` / `http.client.requests` metrics, and http spans.
@@ -100,6 +111,6 @@ Java wrappers.
 - Merge-back of unsent aggregates on a failed flush, honoring the buffer caps
   by dropping the oldest data, plus 4xx drop and 429 `Retry-After` backoff.
 
-[0.3.0]: https://github.com/SteveMB1/roottrace-apm-go/releases/tag/v0.3.0
-[0.2.0]: https://github.com/SteveMB1/roottrace-apm-go/releases/tag/v0.2.0
-[0.1.0]: https://github.com/SteveMB1/roottrace-apm-go/releases/tag/v0.1.0
+[0.3.0]: https://github.com/byteaffinity/roottrace-apm-go/releases/tag/v0.3.0
+[0.2.0]: https://github.com/byteaffinity/roottrace-apm-go/releases/tag/v0.2.0
+[0.1.0]: https://github.com/byteaffinity/roottrace-apm-go/releases/tag/v0.1.0

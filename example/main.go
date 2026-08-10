@@ -20,7 +20,7 @@ import (
 	"syscall"
 	"time"
 
-	roottrace "github.com/SteveMB1/roottrace-apm-go"
+	roottrace "github.com/byteaffinity/roottrace-apm-go"
 )
 
 func main() {

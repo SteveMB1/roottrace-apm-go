@@ -7,23 +7,23 @@ API. Standard library only: no dependencies.
 The wire contract is [apm/PROTOCOL.md](../PROTOCOL.md); this wrapper is
 behaviorally identical to the Python, Node.js, and Java ones.
 
-Source: [SteveMB1/roottrace-apm-go](https://github.com/SteveMB1/roottrace-apm-go).
+Source: [byteaffinity/roottrace-apm-go](https://github.com/byteaffinity/roottrace-apm-go).
 
 > **Source-only preview.** The repository exists, but no module tag has been
 > published, so the proxy has nothing to serve. Evaluate the `apm/go` tree from
 > a pinned RootTrace source release with a local `replace` directive, and do
-> not fetch `github.com/SteveMB1/roottrace-apm-go` from a module proxy until a
+> not fetch `github.com/byteaffinity/roottrace-apm-go` from a module proxy until a
 > release is announced.
 
 ```sh
-go mod edit -replace github.com/SteveMB1/roottrace-apm-go=/path/to/roottrace/apm/go
-go get github.com/SteveMB1/roottrace-apm-go
+go mod edit -replace github.com/byteaffinity/roottrace-apm-go=/path/to/roottrace/apm/go
+go get github.com/byteaffinity/roottrace-apm-go
 ```
 
 ## Init
 
 ```go
-import roottrace "github.com/SteveMB1/roottrace-apm-go"
+import roottrace "github.com/byteaffinity/roottrace-apm-go"
 
 apm, err := roottrace.Init(roottrace.Config{
     Service:        "checkout-api",
@@ -261,12 +261,12 @@ once after tagging (any machine with Go):
 
 ```sh
 GOPROXY=proxy.golang.org go list -m \
-  github.com/SteveMB1/roottrace-apm-go@vREPLACE_WITH_VERSION
+  github.com/byteaffinity/roottrace-apm-go@vREPLACE_WITH_VERSION
 ```
 
 Notes:
 
-- The module path (`module github.com/SteveMB1/roottrace-apm-go` in
+- The module path (`module github.com/byteaffinity/roottrace-apm-go` in
   [go.mod](go.mod)) is fixed; the tag must live in a repo served at that path.
 - Tags are immutable on the proxy: a released version can never be re-cut.
   Bump the CHANGELOG to a new version and tag again.
